@@ -24,12 +24,20 @@ Smart Right-to-Left (RTL), BiDi, and **Vazirmatn** typography for **DeepSeek** �
   2. Userscript (Tampermonkey / Violentmonkey روی دسکتاپ و موبایل)
   3. اپلیکیشن دسکتاپ (لانچر سریع `Start-DeepSeek-RTL.bat` و نسخه Electron)
 
-### ۱. نصب اکستنشن مرورگر (Chrome / Edge / Brave)
-1. به آدرس `chrome://extensions` یا `edge://extensions` بروید.
-2. گزینه **Developer mode** را فعال کنید.
-3. روی **Load unpacked** کلیک کنید.
-4. پوشه `extension/` را انتخاب کنید.
-5. وارد [chat.deepseek.com](https://chat.deepseek.com) شوید.
+### ۱. نصب اکستنشن مرورگر (Chrome / Edge / Brave) — روش اصلی و پیشنهادی
+> **مهم:** برای اینکه راست‌چین و فونت فارسی در **نسخه وب** و همچنین در **پنجره اپ دسکتاپ (`Start-DeepSeek-RTL.bat`)** فعال شود، حتماً یک‌بار اکستنشن را به روش زیر نصب کنید (کروم جدید فلگ `--load-extension` را در لانچرها نادیده می‌گیرد):
+
+1. یک تب جدید در **Chrome** یا **Edge** باز کنید و به آدرس `chrome://extensions` (یا `edge://extensions`) بروید.
+2. گوشه بالا سمت راست، گزینه **Developer mode** را روشن کنید.
+3. گوشه بالا سمت چپ، روی دکمه **Load unpacked** کلیک کنید.
+4. پوشه `extension/` داخل این پروژه را انتخاب کنید (مثلاً `C:\Users\Mahdi\Desktop\DeepSeek-RTL\extension`).
+5. وارد [chat.deepseek.com](https://chat.deepseek.com) شوید و صفحه را یک‌بار **Refresh (`Ctrl+R` یا `F5`)** کنید.
+
+> پس از این یک‌بار نصب، اکستنشن به‌صورت دائمی هم در **مرورگر عادی** و هم در **پنجره اپ دسکتاپ (`Start-DeepSeek-RTL.bat`)** فعال می‌ماند.
+
+### رفع مشکل احتمالی (Troubleshooting)
+- **متن‌ها هنوز چپ‌چین هستند یا فونت تغییر نکرده؟** مطمئن شوید اکستنشن از مسیر `chrome://extensions` ← **Developer mode** ← **Load unpacked** نصب و روشن شده باشد و صفحه دیپ‌سیک را رفرش (`F5`) کنید.
+- **خطای `ERR_TIMED_OUT` در صفحه دیپ‌سیک:** مربوط به اتصال اینترنت / VPN / پروکسی است. مطمئن شوید VPN سیستمی یا اکستنشن VPN مرورگر روشن است. `Start-DeepSeek-RTL.bat` از پروفایل پیش‌فرض مرورگر شما استفاده می‌کند تا لاگین‌ها و VPN شما حفظ شوند.
 
 ### ۲. نصب Userscript (وب و موبایل)
 فایل [`userscript/deepseek-rtl.user.js`](userscript/deepseek-rtl.user.js) را در **Tampermonkey** یا **Violentmonkey** ایمپورت کنید.
