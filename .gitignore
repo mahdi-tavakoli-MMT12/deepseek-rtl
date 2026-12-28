@@ -1,0 +1,10 @@
+node_modules/
+desktop/node_modules/
+desktop/dist/
+desktop/out/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.vscode/
+*.zip

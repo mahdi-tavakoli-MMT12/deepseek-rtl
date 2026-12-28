@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSeek RTL</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">RTL</div>
+      <div>
+        <h1>DeepSeek RTL</h1>
+        <p class="subtitle">راست‌چین هوشمند فارسی و عربی</p>
+      </div>
+    </div>
+    <label class="switch" title="فعال / غیرفعال">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="controls">
+    <div class="field">
+      <label for="mode">حالت جهت متن</label>
+      <select id="mode">
+        <option value="auto">هوشمند (Auto BiDi)</option>
+        <option value="force-rtl">اجبار راست‌چین (Force RTL)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="fontFamily">فونت متن</label>
+      <select id="fontFamily">
+        <option value="vazirmatn">وزیرمتن (Vazirmatn)</option>
+        <option value="system">فونت سیستم</option>
+        <option value="tahoma">Tahoma</option>
+        <option value="segoe">Segoe UI</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="fontSize">اندازه فونت</label>
+        <span class="value" id="fontSizeVal">15px</span>
+      </div>
+      <input type="range" id="fontSize" min="12" max="22" step="1" />
+    </div>
+
+    <div class="field">
+      <div class="label-row">
+        <label for="lineHeight">فاصله خطوط</label>
+        <span class="value" id="lineHeightVal">1.85</span>
+      </div>
+      <input type="range" id="lineHeight" min="1.3" max="2.4" step="0.05" />
+    </div>
+
+    <div class="toggles">
+      <label class="check-row">
+        <input type="checkbox" id="rtlInputs" />
+        <span>راست‌چین هوشمند کادر تایپ</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="isolateCode" />
+        <span>نگه‌داشتن کدها به صورت چپ‌چین (LTR)</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="isolateMath" />
+        <span>نگه‌داشتن فرمول‌ها به صورت چپ‌چین</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="showFloatingToggle" />
+        <span>نمایش دکمه شناور در صفحه</span>
+      </label>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button type="button" id="resetBtn" class="btn-secondary">بازگردانی پیش‌فرض</button>
+    <span class="status" id="status">ذخیره شد</span>
+  </footer>
+
+  <script src="../content/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "deepseek-rtl",
+  "version": "1.0.0",
+  "description": "Smart RTL, BiDi, and Persian/Arabic/Hebrew typography for DeepSeek Web (Extension + Userscript) and DeepSeek Desktop App (Electron).",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:ext": "node scripts/build.js --ext",
+    "build:userscript": "node scripts/build.js --userscript",
+    "build:icons": "node scripts/generate-icons.js",
+    "desktop:install": "npm --prefix desktop install",
+    "desktop:start": "npm --prefix desktop start",
+    "desktop:build": "npm --prefix desktop run dist"
+  },
+  "keywords": [
+    "deepseek",
+    "rtl",
+    "persian",
+    "farsi",
+    "arabic",
+    "hebrew",
+    "bidi",
+    "vazirmatn",
+    "extension",
+    "electron"
+  ],
+  "license": "MIT"
+}

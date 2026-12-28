@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek RTL",
+  "version": "1.0.0",
+  "description": "Smart Right-to-Left (RTL), BiDi, and Vazirmatn typography for DeepSeek (Persian, Arabic, Hebrew) while keeping code & math strictly LTR.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chat.deepseek.com/*",
+    "https://*.deepseek.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DeepSeek RTL Settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.deepseek.com/*",
+        "https://*.deepseek.com/*"
+      ],
+      "css": [
+        "content/core-rtl.css"
+      ],
+      "js": [
+        "content/config.js",
+        "content/engine.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

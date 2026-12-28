@@ -1,0 +1,322 @@
+/* ==========================================================================
+   DeepSeek RTL - Smart Scoped RTL / BiDi Stylesheet
+   Inspired by mmnaderi/antigravity-rtl
+   Keeps code blocks, inline code, KaTeX math, and technical diagrams strictly LTR.
+   ========================================================================== */
+
+:root {
+  --ds-rtl-font: 'Vazirmatn', 'Vazir', 'IRANSansX', 'Segoe UI', Tahoma, sans-serif;
+  --ds-rtl-font-size: 15px;
+  --ds-rtl-line-height: 1.85;
+  --ds-rtl-paragraph-gap: 0.75em;
+  --ds-rtl-letter-spacing: 0px;
+}
+
+/* Base typography when enabled */
+html[data-ds-rtl="on"] .ds-markdown,
+html[data-ds-rtl="on"] [class*="markdown"],
+html[data-ds-rtl="on"] [data-ds-rtl-block] {
+  font-family: var(--ds-rtl-font) !important;
+  line-height: var(--ds-rtl-line-height) !important;
+  letter-spacing: var(--ds-rtl-letter-spacing) !important;
+}
+
+/* Smart per-block RTL direction */
+html[data-ds-rtl="on"] [data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+
+html[data-ds-rtl="on"] [data-ds-rtl-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Force RTL mode */
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown p,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown li,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h1,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h2,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h3,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h4,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h5,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown h6,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown blockquote,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown td,
+html[data-ds-rtl="on"][data-ds-rtl-mode="force-rtl"] .ds-markdown th {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+
+/* Paragraph & heading polish */
+html[data-ds-rtl="on"] .ds-markdown p[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="markdown"] p[data-ds-rtl-dir="rtl"] {
+  font-size: var(--ds-rtl-font-size);
+  line-height: var(--ds-rtl-line-height);
+  margin-bottom: var(--ds-rtl-paragraph-gap);
+}
+
+html[data-ds-rtl="on"] .ds-markdown h1[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] .ds-markdown h2[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] .ds-markdown h3[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] .ds-markdown h4[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="markdown"] h1[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="markdown"] h2[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="markdown"] h3[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="markdown"] h4[data-ds-rtl-dir="rtl"] {
+  font-family: var(--ds-rtl-font) !important;
+  line-height: 1.5 !important;
+}
+
+/* Lists: proper bullet/number placement on the right */
+html[data-ds-rtl="on"] ul[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] ol[data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  padding-right: 1.6em !important;
+  padding-left: 0 !important;
+}
+
+html[data-ds-rtl="on"] li[data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Blockquotes: move accent border to the right */
+html[data-ds-rtl="on"] blockquote[data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  border-left: none !important;
+  border-right: 3px solid rgba(99, 102, 241, 0.7) !important;
+  padding-left: 0 !important;
+  padding-right: 1em !important;
+}
+
+/* Tables inside RTL context */
+html[data-ds-rtl="on"] table[data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+}
+
+html[data-ds-rtl="on"] table[data-ds-rtl-dir="rtl"] th,
+html[data-ds-rtl="on"] table[data-ds-rtl-dir="rtl"] td {
+  text-align: right !important;
+}
+
+/* User message bubbles */
+html[data-ds-rtl="on"] [data-ds-rtl-msg="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+  font-family: var(--ds-rtl-font) !important;
+  line-height: var(--ds-rtl-line-height) !important;
+}
+
+/* Chat input / textarea smart direction */
+html[data-ds-rtl="on"][data-ds-rtl-inputs="on"] textarea[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"][data-ds-rtl-inputs="on"] [contenteditable="true"][data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+  font-family: var(--ds-rtl-font) !important;
+}
+
+html[data-ds-rtl="on"][data-ds-rtl-inputs="on"] textarea,
+html[data-ds-rtl="on"][data-ds-rtl-inputs="on"] [contenteditable="true"] {
+  unicode-bidi: plaintext;
+}
+
+/* DeepSeek Thinking / Reasoning block */
+html[data-ds-rtl="on"] .ds-think-content [data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="think"] [data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: var(--ds-rtl-font) !important;
+  line-height: var(--ds-rtl-line-height) !important;
+}
+
+/* Sidebar conversation history items */
+html[data-ds-rtl="on"] nav a[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] aside a[data-ds-rtl-dir="rtl"],
+html[data-ds-rtl="on"] [class*="sidebar"] [data-ds-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: var(--ds-rtl-font) !important;
+}
+
+/* ==========================================================================
+   Strict LTR Isolation: Code, Pre, Terminals, Editors, KaTeX Math, SVGs
+   ========================================================================== */
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] pre,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] pre *,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] code,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .md-code-block,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .md-code-block *,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] [class*="code-block"],
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] [class*="code-block"] *,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .monaco-editor,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .CodeMirror,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] kbd,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] samp {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] :not(pre) > code {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block;
+  vertical-align: baseline;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Code block headers & toolbars stay LTR */
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .md-code-block-banner,
+html[data-ds-rtl="on"][data-ds-rtl-code="on"] .md-code-block-banner * {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Math / KaTeX stays strictly LTR */
+html[data-ds-rtl="on"][data-ds-rtl-math="on"] .katex,
+html[data-ds-rtl="on"][data-ds-rtl-math="on"] .katex-display,
+html[data-ds-rtl="on"][data-ds-rtl-math="on"] .katex *,
+html[data-ds-rtl="on"][data-ds-rtl-math="on"] mjx-container,
+html[data-ds-rtl="on"][data-ds-rtl-math="on"] .MathJax {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: center;
+}
+
+/* Mermaid / SVG diagrams stay LTR */
+html[data-ds-rtl="on"] svg,
+html[data-ds-rtl="on"] .mermaid {
+  direction: ltr !important;
+}
+
+/* Inline BiDi polish for mixed Persian + English words */
+html[data-ds-rtl="on"] [data-ds-rtl-dir="rtl"] a,
+html[data-ds-rtl="on"] [data-ds-rtl-dir="rtl"] strong,
+html[data-ds-rtl="on"] [data-ds-rtl-dir="rtl"] em,
+html[data-ds-rtl="on"] [data-ds-rtl-dir="rtl"] span {
+  unicode-bidi: plaintext;
+}
+
+/* ==========================================================================
+   Optional Compact Floating Toggle Badge (Desktop App & Userscript)
+   ========================================================================== */
+#ds-rtl-floating-widget {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 2147483640;
+  font-family: var(--ds-rtl-font), Tahoma, sans-serif;
+  direction: rtl;
+  user-select: none;
+}
+
+#ds-rtl-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(17, 24, 39, 0.88);
+  color: #f9fafb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+#ds-rtl-floating-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(99, 102, 241, 0.65);
+}
+
+#ds-rtl-floating-btn .ds-rtl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+#ds-rtl-floating-btn.is-off .ds-rtl-dot {
+  background: #9ca3af;
+  box-shadow: none;
+}
+
+#ds-rtl-floating-panel {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  width: 248px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(14px);
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+#ds-rtl-floating-panel.open {
+  display: flex;
+}
+
+#ds-rtl-floating-panel .ds-rtl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#ds-rtl-floating-panel .ds-rtl-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+#ds-rtl-floating-panel select,
+#ds-rtl-floating-panel input[type="range"] {
+  accent-color: #6366f1;
+}
+
+#ds-rtl-floating-panel select {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+#ds-rtl-floating-panel button.ds-rtl-reset {
+  margin-top: 2px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#ds-rtl-floating-panel button.ds-rtl-reset:hover {
+  background: rgba(51, 65, 85, 0.95);
+  color: #fff;
+}
